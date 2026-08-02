@@ -26,7 +26,7 @@ A simple and responsive Task Management application built with **Laravel 12**, *
 | Tailwind CSS | 4.x                         |
 | Vite         | 7.x                         |
 | Blade        | Laravel Templating          |
-| Database     | MySQL / SQLite / PostgreSQL |
+| Database     | MySQL |
 
 ---
 
