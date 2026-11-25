@@ -1,0 +1,87 @@
+# =====================================================
+# TaskFlow API - Request Collection
+# Requires: VS Code "REST Client" extension
+# Start the server first: php artisan serve
+# =====================================================
+
+@baseUrl = http://127.0.0.1:8000/api
+@contentType = application/json
+
+### -----------------------------------------------
+### List all todos
+### Expected: 200 OK
+### -----------------------------------------------
+GET {{baseUrl}}/todos
+Accept: {{contentType}}
+
+
+### -----------------------------------------------
+### Create a new todo
+### Expected: 201 Created
+### -----------------------------------------------
+POST {{baseUrl}}/todos
+Accept: {{contentType}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Learn REST APIs",
+  "details": "Build and test a JSON API with Laravel"
+}
+
+
+### -----------------------------------------------
+### Create a todo with invalid data (empty body)
+### Expected: 422 Unprocessable Entity
+### -----------------------------------------------
+POST {{baseUrl}}/todos
+Accept: {{contentType}}
+Content-Type: {{contentType}}
+
+{}
+
+
+### -----------------------------------------------
+### Retrieve a single todo
+### Replace 1 with the id of an existing todo
+### Expected: 200 OK
+### -----------------------------------------------
+GET {{baseUrl}}/todos/1
+Accept: {{contentType}}
+
+
+### -----------------------------------------------
+### Retrieve a todo that does not exist
+### Expected: 404 Not Found
+### -----------------------------------------------
+GET {{baseUrl}}/todos/9999
+Accept: {{contentType}}
+
+
+### -----------------------------------------------
+### Update a todo
+### Expected: 200 OK
+### -----------------------------------------------
+PUT {{baseUrl}}/todos/1
+Accept: {{contentType}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Learn REST APIs (updated)",
+  "details": "Add validation and error handling"
+}
+
+
+### -----------------------------------------------
+### Mark a todo as completed
+### Expected: 200 OK
+### -----------------------------------------------
+PATCH {{baseUrl}}/todos/1/completed
+Accept: {{contentType}}
+
+
+### -----------------------------------------------
+### Delete a todo
+### Expected: 200 OK
+### -----------------------------------------------
+DELETE {{baseUrl}}/todos/1
+Accept: {{contentType}}
