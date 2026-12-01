@@ -3,9 +3,10 @@ FROM composer:2 AS composer_bin
 FROM php:8.3-apache
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libpq-dev unzip \
-    && docker-php-ext-install pdo_pgsql opcache \
+    && apt-get install -y --no-install-recommends unzip \
+    && docker-php-ext-install pdo_mysql opcache \
     && a2enmod rewrite \
+    && usermod -a -G 1000 www-data \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer_bin /usr/bin/composer /usr/bin/composer
