@@ -5,7 +5,7 @@ use App\Models\Todo;
 use App\Http\Controllers\TodoController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('todos.index');
 });
 
 Route::get('/todos', [TodoController::class, 'index'])->name('todos.index');
